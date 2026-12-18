@@ -37,21 +37,5 @@ Python 3.10+, Streamlit, Google Gemini (`google-genai`), PyPDF2, python-dotenv
 | Wrong key | "Invalid API key" |
 | Wi-Fi off | "Network error" |
 
-## Upload to GitHub
-Create an empty repo named `ai-resume-jd-analyzer`, then:
-
-    git init
-    git add .
-    git status          # confirm .env is NOT listed
-    git commit -m "Add AI resume and JD analyzer"
-    git branch -M main
-    git remote add origin https://github.com/YOUR_USERNAME/ai-resume-jd-analyzer.git
-    git push -u origin main
-
-Repo description: *Streamlit + Gemini app that compares a resume with a job description.*
-
-## Screenshots
-Add yours here after running the app.
-
 ## Limitations and future work
 Text PDFs only; scores can vary between runs; AI can make mistakes. Later: OCR, DOCX support, downloadable report.
