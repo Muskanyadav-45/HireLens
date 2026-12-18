@@ -1,86 +1,57 @@
-# HireLens: AI Resume & Job Description Analyzer
+# AI Resume & Job Description Analyzer
 
-HireLens is a Generative AI web app that compares a resume with a job description and shows skill matches, skill gaps and ways to improve. It is built with Python, Streamlit and Google Gemini.
+A Streamlit web app that compares a resume (PDF) with a job description using Google Gemini.
 
-## Problem Statement
-Students and job seekers often cannot tell how well their resume fits a particular job, or which skills they should work on.
-
-## Objective
-To give clear, evidence-based feedback on resume fit, missing skills and interview preparation.
+**Problem:** Candidates often cannot tell how well their resume fits a job.
+**Objective:** Give evidence-based feedback on fit, skill gaps and preparation.
 
 ## Features
-- Upload a resume in PDF format
-- Paste any job description
-- AI-estimated job match score (0–100)
-- Matching skills, marked as explicit or inferred, with evidence
-- Missing or underrepresented skills, with reasons
-- Relevant projects, strengths and areas to improve
-- Resume suggestions and interview preparation tips
-- Friendly error messages for invalid input and API problems
+Match score estimate, matching and missing skills with reasons, project relevance, resume suggestions, interview tips, clear error messages.
 
-> The match score is an AI-generated estimate, not an actual recruitment or ATS score.
-
-## Tech Stack
-| Part | Technology |
-|---|---|
-| Language | Python |
-| Frontend | Streamlit |
-| LLM | Google Gemini API (`google-genai`) |
-| PDF processing | PyPDF2 |
-| Validation | Pydantic |
-| Configuration | python-dotenv |
+## Tech stack
+Python 3.10+, Streamlit, Google Gemini (`google-genai`), PyPDF2, python-dotenv
 
 ## Architecture
-```
-Resume PDF → resume_parser.py ─┐
-                               ├→ prompts.py → analyzer.py → Gemini → app.py
-Job Description ───────────────┘
-```
+    PDF -> resume_parser.py -> text --+
+                                      +-> prompts.py -> analyzer.py -> Gemini -> JSON -> app.py
+    Job description ------------------+
 
-## Project Structure
-```
-├── app.py              # Streamlit UI and dashboard
-├── analyzer.py         # Gemini API call and error handling
-├── prompts.py          # Prompt instructions
-├── resume_parser.py    # PDF text extraction
-├── requirements.txt
-├── .env.example
-├── assets/style.css
-├── .streamlit/config.toml
-└── samples/test_data.txt
-```
+## Setup
+1. Get a free key: open https://aistudio.google.com, sign in, click **Get API key**, create one.
+2. In the project folder:
 
-## Installation
-```bash
-git clone https://github.com/YOUR_USERNAME/HireLens.git
-cd HireLens
-python -m venv venv
-venv\Scripts\activate        # Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
-copy .env.example .env       # Mac/Linux: cp .env.example .env
-```
+        python -m venv venv
+        venv\Scripts\activate          # Windows (Mac/Linux: source venv/bin/activate)
+        pip install -r requirements.txt
+        copy .env.example .env          # Mac/Linux: cp .env.example .env
 
-## API Key Configuration
-Create a free key at [Google AI Studio](https://aistudio.google.com) and add it to `.env`:
-```
-GEMINI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-3.8-flash
-```
+3. Put your key in `.env`, then run `streamlit run app.py`.
 
-## Run
-```bash
-streamlit run app.py
-```
+## Testing checklist (use samples/test_data.txt)
+| Test | Expected |
+|---|---|
+| Resume 1 + JD | Python, NLP, GenAI listed as missing |
+| Resume 2 + JD | Python and NLP matched; lower gap list |
+| No file / empty JD | Error message |
+| Image-only PDF | "No readable text" |
+| Wrong key | "Invalid API key" |
+| Wi-Fi off | "Network error" |
 
-## Privacy
-The app does not save uploaded resumes. Resume text is sent to the Google Gemini API, and free-tier data may be used by Google to improve its products. Remove personal contact details before uploading.
+## Upload to GitHub
+Create an empty repo named `ai-resume-jd-analyzer`, then:
 
-## Limitations
-- Works only with text-based PDFs
-- Results can vary between runs
-- AI output can contain mistakes
+    git init
+    git add .
+    git status          # confirm .env is NOT listed
+    git commit -m "Add AI resume and JD analyzer"
+    git branch -M main
+    git remote add origin https://github.com/YOUR_USERNAME/ai-resume-jd-analyzer.git
+    git push -u origin main
 
-## Future Enhancements
-- OCR for scanned resumes
-- DOCX support
-- Downloadable analysis report
+Repo description: *Streamlit + Gemini app that compares a resume with a job description.*
+
+## Screenshots
+Add yours here after running the app.
+
+## Limitations and future work
+Text PDFs only; scores can vary between runs; AI can make mistakes. Later: OCR, DOCX support, downloadable report.

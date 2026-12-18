@@ -1,0 +1,10 @@
+SAMPLE RESUME 1 (software engineer): paste into Word/Docs, save as PDF
+Asha Verma. B.Tech CSE. Skills: Java, SQL, Git, HTML.
+Project: Library management system using Java and MySQL.
+
+SAMPLE RESUME 2 (AI/ML)
+Ravi Singh. B.Tech AI & ML. Skills: Python, scikit-learn, Pandas, NLP.
+Project: Spam classifier using TF-IDF and Logistic Regression.
+
+SAMPLE JD
+Analyst, Generative AI. Required: Python, NLP, Generative AI, LLMs, prompt engineering, Git.
